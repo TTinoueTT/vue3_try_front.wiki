@@ -24,7 +24,7 @@ app.use(pinia)
 ```
 
 > Vue DevTools で表示されるようになる
-![スクリーンショット 2023-07-16 21.20.16.png](:storage/24d46d03-e02c-4692-93ec-ee3fbf49e2d2/7d11ecbf.png)
+![Vue DevTools で表示されるようになる](https://github.com/TTinoueTT/vue3_try_front/tree/main-front/src/assets/img/pinia_1.png)
 
 `src/stores/counter.ts` が作られる
 
