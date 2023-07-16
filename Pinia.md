@@ -23,7 +23,7 @@ const pinia = createPinia();
 app.use(pinia)
 ```
 
-> Vue DevTools で表示されるようになる
+Vue DevTools で表示されるようになる
 ![Vue DevTools で表示されるようになる](https://github.com/TTinoueTT/vue3_try_front/blob/main-front/src/assets/img/pinia_1.png?raw=true)
 
 `src/stores/counter.ts` が作られる
@@ -116,4 +116,5 @@ const onIncrementClick = () => {
 </template>
 ```
 
-![スクリーンショット 2023-07-17 0.04.54.png](:storage/24d46d03-e02c-4692-93ec-ee3fbf49e2d2/ba849269.png)
+Vue Devtoolsにも変更が確認できる
+![Vue Devtoolsにも変更が確認できる](https://github.com/TTinoueTT/vue3_try_front/blob/main-front/src/assets/img/pinia_2.png?raw=true)
