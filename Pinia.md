@@ -1,11 +1,11 @@
 # Pinia
 
-## Piniaとは
+## 🍍Piniaとは
 コンポーネントやページを跨いで状態(State)を共有、管理するためのライブラリ(Storeライブラリ)
 状態を管理するということはアプリケーションで利用するデータそのもの、データへの変更、加工処理もまとめて管理できることを意味する。
 ストアで用意した専用の関数を利用する。
 
-## piniaを利用する
+## 👀piniaを利用する
 ### 特徴
 Vue3からはPiniaを使用することが推奨
 デフォルトの状態で型推論までTypeScriptをフルサポート
@@ -118,3 +118,101 @@ const onIncrementClick = () => {
 
 Vue Devtoolsにも変更が確認できる
 ![Vue Devtoolsにも変更が確認できる](https://github.com/TTinoueTT/vue3_try_front/blob/main-front/src/assets/img/pinia_2.png?raw=true)
+
+`const count = counterStore.counter`とすると、リアクティブシステムが動かなくなるので、computed()関数を利用して、算出プロパティとしておく必要がある。
+
+
+```ts
+// コンポーネントからのステートの利用
+const 変数名 = computed(
+  (): データ型 => {
+    return ストアオブジェクト.ステート名;
+  }
+)
+
+// コンポーネントからのゲッターの利用
+const 変数名 = computed(
+  (): データ型 => {
+    return ストアオブジェクト.ゲッタ名;
+  }
+)
+
+// コンポーネントからのアクションの利用
+const 変数名 = () => {
+  ストアオブジェクト.アクション名();
+}
+```
+
+
+#### ステートのリセット
+
+いままで、ストアから呼び出したオブジェクトに対して、加工や変更を行う処理を実装していたが、`$reset()`関数を使用することでストアオブジェクトを初期値に戻すことができる。
+
+```ts
+counterStore.$reset();
+```
+
+## 🧠引数を利用する
+より、実践的なデータをステート管理してみる
+会員データを想定した状態管理を行う
+
+1. ステートとして会員情報リストデータを表すmemberListを定義する
+2. memberListの初期データを生成する関数initList()をアクションに定義する
+3. App.vueからinitList()を実行する
+
+> ストア情報は以下のように
+
+| ストア名(id) | members |
+| ------------ | ------- |
+| ファイル名   |members.ts|
+|export名|useMembersStore|
+
+
+### ストアに会員情報を登録させていく
+
+members.ts
+
+```ts
+import { defineStore } from "pinia";
+import type { Member } from "@/types";
+
+interface MemberList {
+    memberList: Map<number, Member>;
+}
+
+export const useMembersStore = defineStore({
+    id: "members",
+    state: (): MemberList => {
+        return {
+            memberList: new Map<number, Member>()
+        };
+    },
+    getters: {},
+    actions: {
+        initList(): void {
+            this.memberList.set(33456, { id: 33456, name: "田中太郎", email: "bow@example.com", points: 35, note: "初回入会特典あり" });
+            this.memberList.set(47783, { id: 47783, name: "鈴木二郎", email: "mue@example.com", points: 53 });
+        }
+    }
+});
+```
+
+App.vue
+
+```vue
+<script setup lang="ts">
+
+import { RouterView } from "vue-router";
+import { useMembersStore } from "@/stores/members"; // export された counter ストアの利用
+
+const membersStore = useMembersStore();
+membersStore.initList();
+</script>
+```
+
+Vue DevTools で確認
+![Vue Devtoolsにも変更が確認できる](https://github.com/TTinoueTT/vue3_try_front/blob/main-front/src/assets/img/pinia_3.png?raw=true)
+
+
+
+
