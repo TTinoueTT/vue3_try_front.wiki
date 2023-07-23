@@ -69,3 +69,6 @@ insertMember(member: Member): void {
 }
 ```
 
+> Dev Tools でセッションストレージを確認
+
+セッションストレージの削除はchromeのブラウザのウィンドウやタブを閉じれば削除されます。
