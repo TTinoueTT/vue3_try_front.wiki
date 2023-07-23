@@ -73,4 +73,4 @@ insertMember(member: Member): void {
 
 セッションストレージの削除はchromeのブラウザのウィンドウやタブを閉じれば削除されます。
 
-![Dev Tools でセッションストレージを確認](https://github.com/TTinoueTT/vue3_try_front/raw/main-front/src/assets/img/session_storage_1.mov?raw=true)
+https://github.com/TTinoueTT/vue3_try_front/assets/65016254/90efaa55-9e94-45f3-9f36-fa5642d4ab87
